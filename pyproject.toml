@@ -1,0 +1,27 @@
+[project]
+name = "king-of-diamonds"
+version = "0.1.0"
+description = "LLM-powered King of Diamonds game from Alice in Borderland"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.0",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+llm = [
+    "litellm>=1.0",
+]
+web = [
+    "streamlit>=1.30",
+    "litellm>=1.0",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["game*", "players*", "ui*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
