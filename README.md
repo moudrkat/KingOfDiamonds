@@ -2,6 +2,10 @@
 
 A recreation of the King of Diamonds game from **Alice in Borderland**, where LLM-powered players compete against each other in a deadly game of recursive strategic thinking.
 
+**Try it live:** [kingofdiamonds.streamlit.app](https://kingofdiamonds.streamlit.app) (bring your own API key)
+
+![the live app: game rules and the five character diamonds](assets/app-screenshot.png)
+
 Each player is an LLM roleplaying as one of the actual characters from the manga — Kuzuryu, Chishiya, Daimon, Yashige, and Asuma — complete with in-character dialogue every round.
 
 <p>
