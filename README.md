@@ -4,6 +4,15 @@ A recreation of the King of Diamonds game from **Alice in Borderland**, where LL
 
 Each player is an LLM roleplaying as one of the actual characters from the manga — Kuzuryu, Chishiya, Daimon, Yashige, and Asuma — complete with in-character dialogue every round.
 
+<p>
+  <img src="assets/characters/kuzuryu.png" alt="Kuzuryu" width="90"/>
+  <img src="assets/characters/chishiya.png" alt="Chishiya" width="90"/>
+  <img src="assets/characters/daimon.png" alt="Daimon" width="90"/>
+  <img src="assets/characters/yashige.png" alt="Yashige" width="90"/>
+  <img src="assets/characters/asuma.png" alt="Asuma" width="90"/>
+  <img src="assets/characters/you.png" alt="You" width="90"/>
+</p>
+
 > "We devote our intelligences to anticipating what average opinion expects the average opinion to be." - John Maynard Keynes
 
 ---
@@ -116,7 +125,7 @@ KingOfDiamonds/
 │   └── strategies.py        # Deterministic bots (for testing)
 ├── ui/
 │   └── terminal.py          # Rich terminal UI
-└── tests/                   # pytest suite (172 tests)
+└── tests/                   # full pytest suite
 ```
 
 ## Tech Stack
