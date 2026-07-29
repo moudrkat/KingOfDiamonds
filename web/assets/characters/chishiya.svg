@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0%" stop-color="#1d2440"/>
+      <stop offset="100%" stop-color="#0c0d16"/>
+    </radialGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4ecd4"/>
+      <stop offset="100%" stop-color="#ddcfa8"/>
+    </linearGradient>
+    <linearGradient id="hood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbfbf8"/>
+      <stop offset="100%" stop-color="#d8d8d4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background + faint diamond -->
+  <rect width="256" height="256" fill="url(#bg)"/>
+  <path d="M128 30 L196 128 L128 226 L60 128 Z" fill="none" stroke="#e66767" stroke-width="3" opacity="0.28"/>
+  <path d="M128 52 L178 128 L128 204 L78 128 Z" fill="none" stroke="#e66767" stroke-width="1.5" opacity="0.16"/>
+
+  <!-- hoodie -->
+  <path d="M38 256 C40 206 74 184 102 178 L154 178 C182 184 216 206 218 256 Z" fill="url(#hood)"/>
+  <path d="M84 196 C96 214 160 214 172 196 L166 240 L90 240 Z" fill="#e8e8e4" opacity="0.6"/>
+  <!-- hood bunched around neck -->
+  <path d="M70 202 C84 178 100 172 128 172 C156 172 172 178 186 202 C168 190 150 186 128 186 C106 186 88 190 70 202 Z" fill="#efefec"/>
+  <!-- drawstrings -->
+  <line x1="116" y1="196" x2="114" y2="228" stroke="#b9b9b4" stroke-width="3" stroke-linecap="round"/>
+  <line x1="140" y1="196" x2="142" y2="228" stroke="#b9b9b4" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- neck -->
+  <rect x="116" y="152" width="24" height="30" rx="9" fill="#e8cdb2"/>
+  <path d="M116 158 C124 166 132 166 140 158 L140 152 L116 152 Z" fill="#d3b493" opacity="0.7"/>
+
+  <!-- face -->
+  <path d="M88 96 C88 66 106 50 128 50 C150 50 168 66 168 96 C168 126 152 154 128 154 C104 154 88 126 88 96 Z" fill="#f4e2cd"/>
+
+  <!-- eyes: half-lidded, condescending -->
+  <g>
+    <path d="M99 106 C106 102 116 102 121 106" stroke="#3a2e26" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    <path d="M135 106 C140 102 150 102 157 106" stroke="#3a2e26" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    <path d="M104 107 a6 5 0 0 0 12 0 Z" fill="#7b5f42"/>
+    <path d="M140 107 a6 5 0 0 0 12 0 Z" fill="#7b5f42"/>
+    <path d="M107 107 a2.4 2.2 0 0 0 5 0 Z" fill="#241a12"/>
+    <path d="M143 107 a2.4 2.2 0 0 0 5 0 Z" fill="#241a12"/>
+  </g>
+  <!-- brows: thin, unimpressed -->
+  <path d="M98 94 C106 91 114 91 121 93" stroke="#c9b183" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <path d="M135 93 C142 91 150 91 158 94" stroke="#c9b183" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+
+  <!-- nose hint -->
+  <path d="M128 116 C127 122 126 126 124 129" stroke="#d8b896" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- the smirk -->
+  <path d="M116 138 C124 142 134 141 143 135" stroke="#8f5f4c" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M143 135 C145 134 146 133 147 131" stroke="#8f5f4c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+
+  <!-- hair: platinum bob, single silhouette with zigzag fringe -->
+  <path d="M90 166 C80 150 76 134 79 108 C72 52 100 30 128 30 C156 30 184 52 177 108 C180 134 176 150 166 166 C160 152 160 130 160 102 L154 92 L146 103 L137 88 L129 100 L120 88 L111 103 L103 93 L96 102 C96 130 96 152 90 166 Z" fill="url(#hair)"/>
+  <!-- strand hints in the fringe -->
+  <path d="M118 40 C114 58 112 74 113 92" stroke="#dccfa4" stroke-width="2" fill="none" opacity="0.7"/>
+  <path d="M140 40 C143 58 144 72 143 90" stroke="#dccfa4" stroke-width="2" fill="none" opacity="0.7"/>
+  <path d="M128 36 C127 54 127 72 128 88" stroke="#efe6cf" stroke-width="2" fill="none" opacity="0.8"/>
+</svg>

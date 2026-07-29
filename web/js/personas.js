@@ -89,7 +89,7 @@ export const PERSONAS = {
 
   Chishiya: {
     id: "chishiya",
-    avatar: "assets/characters/chishiya.png",
+    avatar: "assets/characters/chishiya.svg",
     tagline: "Predictability is death.",
     voice: "sardonic, smirking, surgical",
     llmPrompt:

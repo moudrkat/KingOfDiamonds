@@ -17,3 +17,4 @@ build/
 .ruff_cache/
 web/models/*.onnx
 LINKEDIN_POST.md
+post_assets/
