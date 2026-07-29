@@ -140,6 +140,80 @@ body {
   text-align: center;
 }
 
+.quick-row {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.quick-btn {
+  flex: 1;
+  min-width: 240px;
+  max-width: 380px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 18px;
+  cursor: pointer;
+  color: var(--ink);
+  transition: all 0.2s;
+}
+
+.quick-btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--ink-2);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+.quick-btn.duel {
+  border-color: rgba(230, 103, 103, 0.5);
+}
+
+.quick-btn.duel:hover {
+  border-color: var(--diamond);
+  box-shadow: 0 0 30px rgba(230, 103, 103, 0.35);
+}
+
+.quick-big {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.quick-btn.duel .quick-big {
+  color: var(--diamond);
+}
+
+.quick-sub {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-top: 6px;
+}
+
+.more-options {
+  text-align: left;
+}
+
+.more-options summary {
+  color: var(--muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 6px 0;
+  text-align: center;
+}
+
+.more-options summary:hover {
+  color: var(--ink-2);
+}
+
+.more-options[open] summary {
+  margin-bottom: 10px;
+}
+
 .setup-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));

@@ -101,6 +101,24 @@ The game UI keeps saying "stress" because it's a game about dying in acid. The
 paper, if there is one, should say "contrast-derived perturbation direction" and
 let the *results* decide whether it deserves the psychological noun.
 
+## First observation (2026-07-29, n=1 — a taste, not a result)
+
+With the cast calm→panic vector (layers 6–18, unit norm), the browser lab's first
+paired run at coefficient 12 produced not noise but *thematically stressed*
+disintegration — a flood of exclamation marks and fragments meaning "what do I
+do", "life", "toxic", "wound", plus English "screaming", "skull(s)":
+
+> 糊糊要不要生命的噻 screaming！噻万怎么办要不要糊！！… skull怎么办 … 有毒 … !!!!
+
+The equal-norm random direction at the same coefficient had produced structureless
+punctuation soup («ly: ' « « «! «и « «°). One trial each — but the qualitative
+signature difference is exactly what the specificity check looks for. Worth
+running the full dose sweep with both directions.
+
+Metric bug found on the same run: the repeated-token degeneration proxy
+whitespace-tokenizes, so spaceless CJK output scores 0.00 — switch to
+character-n-gram repetition before trusting that curve.
+
 ## The extra twist worth writing about
 
 The random demo vector is not a placeholder — it is the **control condition**.

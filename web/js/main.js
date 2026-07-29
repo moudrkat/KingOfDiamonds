@@ -347,24 +347,34 @@ function init() {
   brainRadios.forEach((r) => r.addEventListener("change", refreshBrainUI));
   refreshBrainUI();
 
-  document.getElementById("start-btn").addEventListener("click", async () => {
-    const btn = document.getElementById("start-btn");
-    btn.disabled = true;
-    const brain = await prepareBrain();
-    if (brain === undefined) {
-      btn.disabled = false;
-      return; // invalid remote config
-    }
+  async function startGame(overrides = {}) {
+    const brain = "brain" in overrides ? overrides.brain : await prepareBrain();
+    if (brain === undefined) return false; // invalid remote config
     ui.els.setup().classList.add("hidden");
     ui.els.game().classList.remove("hidden");
     ui.els.dashboard().classList.remove("hidden");
     const session = new Session({
-      mode: radioValue("mode"),
+      mode: overrides.mode ?? radioValue("mode"),
       brain,
-      speed: parseFloat(radioValue("speed")),
+      speed: overrides.speed ?? parseFloat(radioValue("speed")),
     });
     session.runRound();
     document.getElementById("next-btn").addEventListener("click", () => session.runRound());
+    return true;
+  }
+
+  // One-click paths: math bots, cinematic pace, drama immediately.
+  document.getElementById("quick-watch").addEventListener("click", () => {
+    document.getElementById("auto-play").checked = true;
+    startGame({ mode: "table", brain: null, speed: 1 });
+  });
+  document.getElementById("quick-duel").addEventListener("click", () => startGame({ mode: "duel", brain: null, speed: 1 }));
+
+  document.getElementById("start-btn").addEventListener("click", async () => {
+    const btn = document.getElementById("start-btn");
+    btn.disabled = true;
+    const ok = await startGame();
+    if (!ok) btn.disabled = false;
   });
 
   document.getElementById("reset-btn").addEventListener("click", () => location.reload());
