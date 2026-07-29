@@ -20,6 +20,10 @@ const ORT_DIST = `https://cdn.jsdelivr.net/npm/onnxruntime-web@${ORT_VERSION}/di
 const TRANSFORMERS_CDN = "https://esm.run/@huggingface/transformers@3.5.1";
 const TOKENIZER_REPO = "onnx-community/Qwen2.5-0.5B-Instruct";
 
+/** Hosted copy of the surgery-patched model — used when the local file is absent. */
+const HOSTED_MODEL_URL =
+  "https://huggingface.co/Unt1l1f1nd/Qwen2.5-0.5B-Instruct-steer-onnx/resolve/main/model_q4f16_steer.onnx";
+
 const EOS_IDS = [151645, 151643]; // <|im_end|>, <|endoftext|>
 
 export class SteeredLLM {
@@ -50,9 +54,17 @@ export class SteeredLLM {
     this.tokenizer = await AutoTokenizer.from_pretrained(TOKENIZER_REPO);
 
     onProgress({ progress: 0.1, text: "downloading steer-patched model…" });
-    const buf = await fetchWithProgress(this.modelUrl, (frac) =>
-      onProgress({ progress: 0.1 + frac * 0.6, text: `model ${(frac * 100).toFixed(0)}%` })
-    );
+    let buf;
+    try {
+      buf = await fetchWithProgress(this.modelUrl, (frac) =>
+        onProgress({ progress: 0.1 + frac * 0.6, text: `model ${(frac * 100).toFixed(0)}%` })
+      );
+    } catch {
+      // No local copy — fall back to the hosted model (one download, then browser-cached).
+      buf = await fetchWithProgress(HOSTED_MODEL_URL, (frac) =>
+        onProgress({ progress: 0.1 + frac * 0.6, text: `model (hosted) ${(frac * 100).toFixed(0)}%` })
+      );
+    }
 
     onProgress({ progress: 0.75, text: "compiling for WebGPU…" });
     const providers = navigator.gpu ? ["webgpu", "wasm"] : ["wasm"];

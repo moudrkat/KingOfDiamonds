@@ -23,6 +23,8 @@ Each player is an LLM roleplaying as one of the actual characters from the manga
 
 ## ♦ Browser edition (new)
 
+**Play it now: [unt1l1f1nd-king-of-diamonds.static.hf.space](https://unt1l1f1nd-king-of-diamonds.static.hf.space)** — no install, no API key.
+
 `web/` contains a zero-dependency static web app: the same game played by tiny
 in-browser models (WebLLM/WebGPU, no API key) or instant math bots, with the game
 theory **animated live** — the 0.8x cobweb contraction, per-player implied reasoning
