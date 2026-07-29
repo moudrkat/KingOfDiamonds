@@ -322,6 +322,21 @@ function init() {
   populateModels();
   ui.renderRulesBar(new Set());
 
+  // No WebGPU → WebLLM can't run at all; gray it out with an explanation
+  // instead of failing after a click. Steered mode still works via slow WASM.
+  if (!navigator.gpu) {
+    const llmRadio = document.querySelector('input[name="brains"][value="llm"]');
+    llmRadio.disabled = true;
+    llmRadio.closest("label").insertAdjacentHTML(
+      "beforeend",
+      ' <span class="hint">— needs WebGPU (Chrome/Edge 113+; on Linux enable chrome://flags Vulkan)</span>'
+    );
+    document
+      .querySelector('input[name="brains"][value="steered"]')
+      .closest("label")
+      .insertAdjacentHTML("beforeend", ' <span class="hint">— no WebGPU here: will run on CPU, slowly</span>');
+  }
+
   const brainRadios = document.querySelectorAll('input[name="brains"]');
   const refreshBrainUI = () => {
     const v = radioValue("brains");
