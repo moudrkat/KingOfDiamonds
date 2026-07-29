@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>King of ♦ Diamonds — in-browser death game</title>
+  <meta name="description" content="LLM characters play the Alice in Borderland beauty-contest death game — entirely in your browser, with live game theory." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>♦</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="masthead">
+    <h1>KING OF <span class="diamond">♦</span> DIAMONDS</h1>
+    <p class="subtitle">a Keynesian beauty contest with a body count — played by tiny models, in your browser</p>
+    <div id="rules-bar" class="rules-bar"></div>
+  </header>
+
+  <!-- Setup screen -->
+  <section id="setup" class="panel setup">
+    <div class="setup-grid">
+      <fieldset>
+        <legend>Table</legend>
+        <label><input type="radio" name="mode" value="table" checked /> Full table — the five characters</label>
+        <label><input type="radio" name="mode" value="table-you" /> Full table + <b>you</b> join</label>
+        <label><input type="radio" name="mode" value="duel" /> <span class="duel-option">Final Duel — you vs <b>Chishiya</b>, all rules live</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Player brains</legend>
+        <label><input type="radio" name="brains" value="bots" checked /> Math bots — instant, no download</label>
+        <label><input type="radio" name="brains" value="llm" /> Tiny LLM — runs on WebGPU in this tab</label>
+        <label><input type="radio" name="brains" value="remote" /> Remote vLLM — steerable <span class="hint">(needs your server)</span></label>
+        <select id="model-select" class="hidden"></select>
+        <div id="llm-progress" class="llm-progress hidden"><div id="llm-progress-fill"></div><span id="llm-progress-text"></span></div>
+        <div id="remote-config" class="remote-config hidden">
+          <input id="remote-url" type="text" placeholder="http://aorus:8001" />
+          <input id="remote-model" type="text" placeholder="model name" />
+          <label class="steer-label"><input type="checkbox" id="remote-steer" /> steer <input id="remote-vector" type="text" value="stress" title="control-vector name; coefficient scales with the character's stress" /> by score</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Pace</legend>
+        <label><input type="radio" name="speed" value="1" checked /> Cinematic</label>
+        <label><input type="radio" name="speed" value="0.4" /> Fast</label>
+        <label><input type="radio" name="speed" value="0" /> Instant</label>
+      </fieldset>
+    </div>
+    <button id="start-btn" class="big-btn">DEAL ME IN</button>
+  </section>
+
+  <!-- Game area -->
+  <section id="game" class="hidden">
+    <div id="stage" class="stage">
+      <div id="round-banner" class="round-banner"></div>
+      <div id="target-display" class="target-display hidden">
+        <span class="target-label">TARGET</span>
+        <span id="target-number" class="target-number">0.0</span>
+        <span class="target-formula">mean × 0.8</span>
+      </div>
+      <div id="phase-msg" class="phase-msg"></div>
+    </div>
+
+    <div id="cards" class="cards"></div>
+
+    <div id="human-dock" class="human-dock hidden">
+      <span class="dock-label">Your number</span>
+      <input type="range" id="human-slider" min="0" max="100" value="40" />
+      <input type="number" id="human-number" min="0" max="100" value="40" />
+      <button id="human-lock" class="big-btn small">LOCK IN</button>
+    </div>
+
+    <div class="controls">
+      <button id="next-btn" class="big-btn small hidden">NEXT ROUND</button>
+      <label class="auto-label"><input type="checkbox" id="auto-play" /> auto-play</label>
+      <button id="reset-btn" class="ghost-btn">new game</button>
+    </div>
+  </section>
+
+  <!-- Math dashboard -->
+  <section id="dashboard" class="dashboard hidden">
+    <div class="panel wide">
+      <h2>Convergence <span class="hint">picks &amp; targets vs the 50·0.8ⁿ prophecy</span></h2>
+      <div id="convergence"></div>
+    </div>
+    <div class="panel">
+      <h2>The Contraction <span class="hint">cobweb of f(x) = 0.8x — all roads lead to 0</span></h2>
+      <div id="cobweb"></div>
+    </div>
+    <div class="panel">
+      <h2>Reasoning Depth <span class="hint">k&#770; = ln(pick/anchor) / ln(0.8)</span></h2>
+      <div id="depth"></div>
+    </div>
+    <div class="panel wide">
+      <h2>Where Theory Says It's Safe <span class="hint">mixed equilibrium via fictitious play, live</span></h2>
+      <div id="equilibrium"></div>
+    </div>
+    <div class="panel" id="duel-panel">
+      <h2>The Cycle <span class="hint">two players + the counter rule = rock, paper, scissors</span></h2>
+      <div id="duel"></div>
+    </div>
+    <div class="panel wide">
+      <h2>The Record <span class="hint">every round, every number</span></h2>
+      <div class="table-wrap"><table id="history-table"><thead></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>engine &amp; math run locally · LLM mode downloads a model once, then plays offline · no data leaves your browser</span>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -21,6 +21,24 @@ Each player is an LLM roleplaying as one of the actual characters from the manga
 
 ---
 
+## ♦ Browser edition (new)
+
+`web/` contains a zero-dependency static web app: the same game played by tiny
+in-browser models (WebLLM/WebGPU, no API key) or instant math bots, with the game
+theory **animated live** — the 0.8x cobweb contraction, per-player implied reasoning
+depth, a fictitious-play mixed equilibrium strip, and the endgame rock-paper-scissors
+cycle where 100 beats 0. Includes a **Final Duel vs Chishiya** mode and optional
+remote-vLLM brains with stress-proportional activation steering.
+
+```bash
+cd web && python3 -m http.server 8763   # → http://localhost:8763
+```
+
+See [`web/README.md`](web/README.md) for architecture and free hosting (HF static
+Space / GitHub Pages).
+
+---
+
 ## Quick Start
 
 ```bash
