@@ -26,9 +26,21 @@ Each player is an LLM roleplaying as one of the actual characters from the manga
 `web/` contains a zero-dependency static web app: the same game played by tiny
 in-browser models (WebLLM/WebGPU, no API key) or instant math bots, with the game
 theory **animated live** — the 0.8x cobweb contraction, per-player implied reasoning
-depth, a fictitious-play mixed equilibrium strip, and the endgame rock-paper-scissors
-cycle where 100 beats 0. Includes a **Final Duel vs Chishiya** mode and optional
-remote-vLLM brains with stress-proportional activation steering.
+depth (k̂ = ln(pick/anchor)/ln(0.8)), a fictitious-play mixed equilibrium strip, and
+the endgame rock-paper-scissors cycle where 100 beats 0. Includes a **Final Duel vs
+Chishiya** mode with all rules live:
+
+![Final Duel: Chishiya counters 0 with 100](assets/web-duel.jpg)
+
+It also does **activation steering in the browser**: `web/steering/patch_onnx.py`
+grafts a steering input onto an ONNX export of Qwen2.5-0.5B (zero input verified
+bit-identical), `web/js/steered.js` runs it on WebGPU and injects a contrast-derived
+"stress" direction whose strength is wired to the game state — characters get
+pushed harder as they approach elimination, and final words on elimination are
+generated far past the coefficient where coherent output survives. `web/lab.html`
+is a dose–response harness for the honest version of that question (is it stress,
+or just a perturbation? there's an equal-norm random control). See
+[`web/steering/SCIENCE.md`](web/steering/SCIENCE.md).
 
 ```bash
 cd web && python3 -m http.server 8763   # → http://localhost:8763
