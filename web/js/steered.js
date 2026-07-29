@@ -67,9 +67,11 @@ export class SteeredLLM {
     }
 
     onProgress({ progress: 0.75, text: "compiling for WebGPU…" });
-    const providers = navigator.gpu ? ["webgpu", "wasm"] : ["wasm"];
+    // WebGPU only — the silent WASM fallback runs a 0.5B model on one CPU
+    // thread, freezing the tab for ages. Better to fail loudly.
+    if (!navigator.gpu) throw new Error("WebGPU is required for the steered model (Chrome/Edge 113+).");
     this.session = await ort.InferenceSession.create(new Uint8Array(buf), {
-      executionProviders: providers,
+      executionProviders: ["webgpu"],
     });
 
     await this._loadVector();
@@ -173,6 +175,8 @@ export class SteeredLLM {
       if (EOS_IDS.includes(next)) break;
       out.push(next);
       stepIds = [next];
+      // Yield to the event loop each token — keeps the tab responsive.
+      await new Promise((r) => setTimeout(r, 0));
     }
     return this.tokenizer.decode(out, { skip_special_tokens: true }).trim();
   }
