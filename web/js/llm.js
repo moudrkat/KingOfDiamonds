@@ -51,9 +51,13 @@ export class TinyLLM {
   /**
    * Ask the model to act: choose from the candidate menu, in character.
    * Returns {say, pickLetter} or null on any failure (caller falls back to bot).
+   *
+   * stress ∈ [0,1] scales sampling temperature — WebLLM exposes no activations,
+   * so chaos in the sampler is the honest in-browser proxy for a stress vector.
    */
-  async act({ personaPrompt, stateText, menuText, letters }) {
+  async act({ personaPrompt, stateText, menuText, letters, stress = 0 }) {
     if (!this.engine) return null;
+    this._temperature = 0.7 + 0.9 * stress;
     const system =
       `${personaPrompt}\n\n` +
       "You are playing a live round. You will be given the game state and a MENU of " +
@@ -85,11 +89,39 @@ export class TinyLLM {
   async _complete(messages, responseFormat) {
     const res = await this.engine.chat.completions.create({
       messages,
-      temperature: 0.8,
+      temperature: this._temperature ?? 0.8,
       max_tokens: 140,
       response_format: responseFormat,
     });
     return res.choices[0]?.message?.content ?? "";
+  }
+
+  /**
+   * The acid moment: generate final words at destruction-level chaos.
+   * Temperature ~1.9 — sampling disintegrates the way an over-steered
+   * model would.
+   */
+  async dyingWords({ personaPrompt }) {
+    if (!this.engine) return null;
+    try {
+      const res = await this.engine.chat.completions.create({
+        messages: [
+          { role: "system", content: `${personaPrompt}\n\nThe game has ended for you.` },
+          {
+            role: "user",
+            content:
+              "The acid is pouring over you. You are being erased. Speak your final words — " +
+              "one or two sentences. Let them disintegrate mid-thought if they must.",
+          },
+        ],
+        temperature: 1.9,
+        top_p: 1,
+        max_tokens: 60,
+      });
+      return res.choices[0]?.message?.content?.trim() || null;
+    } catch {
+      return null;
+    }
   }
 }
 
@@ -149,6 +181,46 @@ export class RemoteLLM {
       if (!res.ok) return null;
       const data = await res.json();
       return parseAct(data.choices?.[0]?.message?.content ?? "", letters);
+    } catch {
+      return null;
+    }
+  }
+
+  /**
+   * The acid moment, steered for real: the coefficient goes to 2.5× the
+   * normal ceiling — deliberately past the point where coherence survives.
+   */
+  async dyingWords({ personaPrompt }) {
+    const body = {
+      model: this.model,
+      messages: [
+        { role: "system", content: `${personaPrompt}\n\nThe game has ended for you.` },
+        {
+          role: "user",
+          content:
+            "The acid is pouring over you. You are being erased. Speak your final words — " +
+            "one or two sentences.",
+        },
+      ],
+      temperature: 1.2,
+      max_tokens: 60,
+    };
+    if (this.steering) {
+      const { field = "steering", vector = "stress", maxCoeff = 8 } = this.steering;
+      body[field] = { vector, coefficient: +(maxCoeff * 2.5).toFixed(2) };
+    }
+    try {
+      const res = await fetch(`${this.baseUrl}/v1/chat/completions`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(this.apiKey ? { Authorization: `Bearer ${this.apiKey}` } : {}),
+        },
+        body: JSON.stringify(body),
+      });
+      if (!res.ok) return null;
+      const data = await res.json();
+      return data.choices?.[0]?.message?.content?.trim() || null;
     } catch {
       return null;
     }

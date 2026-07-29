@@ -12,6 +12,7 @@
   <header class="masthead">
     <h1>KING OF <span class="diamond">♦</span> DIAMONDS</h1>
     <p class="subtitle">a Keynesian beauty contest with a body count — played by tiny models, in your browser</p>
+    <p class="subtitle"><a href="lab.html" style="color:var(--diamond)">♦ Stress Lab — run the steering dose–response experiment</a></p>
     <div id="rules-bar" class="rules-bar"></div>
   </header>
 
@@ -29,12 +30,17 @@
         <label><input type="radio" name="brains" value="bots" checked /> Math bots — instant, no download</label>
         <label><input type="radio" name="brains" value="llm" /> Tiny LLM — runs on WebGPU in this tab</label>
         <label><input type="radio" name="brains" value="remote" /> Remote vLLM — steerable <span class="hint">(needs your server)</span></label>
+        <label><input type="radio" name="brains" value="steered" /> Steered ONNX — control vectors <b>in this tab</b> <span class="hint">(experimental)</span></label>
         <select id="model-select" class="hidden"></select>
         <div id="llm-progress" class="llm-progress hidden"><div id="llm-progress-fill"></div><span id="llm-progress-text"></span></div>
         <div id="remote-config" class="remote-config hidden">
           <input id="remote-url" type="text" placeholder="http://aorus:8001" />
           <input id="remote-model" type="text" placeholder="model name" />
           <label class="steer-label"><input type="checkbox" id="remote-steer" /> steer <input id="remote-vector" type="text" value="stress" title="control-vector name; coefficient scales with the character's stress" /> by score</label>
+        </div>
+        <div id="steered-config" class="remote-config hidden">
+          <input id="steered-model" type="text" value="models/model_q4f16_steer.onnx" title="surgery-patched ONNX model" />
+          <input id="steered-vector" type="text" value="models/stress_vector.json" title="stress vector JSON (falls back to a demo vector)" />
         </div>
       </fieldset>
       <fieldset>

@@ -116,8 +116,22 @@ export function revealPick(name, value, line) {
 export function speak(name, line) {
   const c = cardEls.get(name);
   if (!c || !line) return;
+  c.bubble.classList.remove("dying");
   c.bubble.textContent = line;
   c.bubble.classList.remove("hidden");
+}
+
+/** Final words, MEGASTEERED to chaos — glitching red bubble with a tag. */
+export function speakDying(name, line) {
+  const c = cardEls.get(name);
+  if (!c || !line) return;
+  c.bubble.innerHTML = `<span class="megasteer-tag">⚠ MEGASTEERED</span>${escapeHtml(line)}`;
+  c.bubble.classList.remove("hidden");
+  c.bubble.classList.add("dying");
+}
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 }
 
 export function setOutcome(winners, invalidated, isExact) {
@@ -154,7 +168,7 @@ export function eliminate(name) {
   setTimeout(() => {
     c.root.classList.remove("dissolving");
     c.root.classList.add("dead");
-    c.bubble.classList.add("hidden");
+    // the dying words stay on the corpse until the next round clears bubbles
   }, 1900);
 }
 
@@ -168,6 +182,7 @@ export function clearRoundStates() {
   for (const [, c] of cardEls) {
     c.root.classList.remove("winner", "invalidated", "exact");
     c.bubble.classList.add("hidden");
+    c.bubble.classList.remove("dying");
     if (!c.root.classList.contains("dead")) {
       c.chip.classList.add("hidden");
       c.chip.classList.remove("revealed");

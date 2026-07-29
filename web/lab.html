@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>♦ Stress Lab — dose–response steering experiments</title>
+  <meta name="description" content="In-browser activation-steering experiments: how does a stress control vector change an LLM's strategic reasoning depth?" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>♦</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="masthead">
+    <h1>STRESS <span class="diamond">♦</span> LAB</h1>
+    <p class="subtitle">dose–response: activation-steered stress vs strategic reasoning depth — running entirely in this tab</p>
+    <p class="subtitle"><a href="index.html" style="color:var(--ink-2)">← back to the game</a></p>
+  </header>
+
+  <section class="panel setup">
+    <div class="setup-grid">
+      <fieldset>
+        <legend>Subject model</legend>
+        <label>patched ONNX <input id="lab-model" type="text" value="models/model_q4f16_steer.onnx" /></label>
+        <label>stress vector <input id="lab-vector" type="text" value="models/stress_vector.json" /></label>
+        <div id="lab-backend" class="hint"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Design</legend>
+        <label>coefficients <input id="lab-coeffs" type="text" value="0, 2, 4, 6, 8, 12, 16" /></label>
+        <label>trials per dose <input id="lab-trials" type="number" value="6" min="1" max="30" style="width:70px" /></label>
+        <label><input type="checkbox" id="lab-prompt-stress" /> add prompt-stress comparison arm (coeff 0 + verbal death threat)</label>
+        <label><input type="checkbox" id="lab-desperate" /> subject context: desperate (score −8) instead of safe</label>
+      </fieldset>
+      <fieldset>
+        <legend>Measured per trial</legend>
+        <div class="hint" style="font-size:0.8rem; line-height:1.5">
+          implied depth k̂ of the chosen number · regret (best-menu win-prob − chosen win-prob) ·
+          format integrity (JSON parse rate) · dialogue degeneration (repeated-token ratio)
+        </div>
+      </fieldset>
+    </div>
+    <div id="llm-progress" class="llm-progress hidden"><div id="llm-progress-fill"></div><span id="llm-progress-text"></span></div>
+    <button id="lab-run" class="big-btn">RUN EXPERIMENT</button>
+    <button id="lab-export" class="ghost-btn hidden">download results JSON</button>
+  </section>
+
+  <section id="lab-live" class="panel setup hidden">
+    <div id="lab-status" class="eq-status"></div>
+    <div id="lab-sample" class="hint" style="text-align:left; white-space:pre-wrap; min-height:48px"></div>
+  </section>
+
+  <section id="lab-results" class="dashboard hidden">
+    <div class="panel"><h2>Reasoning depth vs dose <span class="hint">mean k̂ ± range</span></h2><div id="chart-depth"></div></div>
+    <div class="panel"><h2>Menu regret vs dose <span class="hint">0 = picked the optimum</span></h2><div id="chart-regret"></div></div>
+    <div class="panel"><h2>Format integrity vs dose <span class="hint">JSON parse rate</span></h2><div id="chart-parse"></div></div>
+    <div class="panel"><h2>Degeneration vs dose <span class="hint">repeated-token ratio</span></h2><div id="chart-degen"></div></div>
+    <div class="panel wide"><h2>Raw trials</h2><div class="table-wrap"><table id="lab-table"><thead></thead><tbody></tbody></table></div></div>
+  </section>
+
+  <footer class="foot"><span>the subject plays one decision per trial against a fixed seeded table · zeros steer = vanilla model</span></footer>
+
+  <script type="module" src="js/lab.js"></script>
+</body>
+</html>

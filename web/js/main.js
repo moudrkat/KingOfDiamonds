@@ -7,6 +7,7 @@ import { Game, Rule } from "./engine.js";
 import { EquilibriumSim, buildCandidates, isDuelPhase } from "./mathcore.js";
 import { HUMAN, PERSONAS, ROSTER, personaLine, personaMood } from "./personas.js";
 import { MODEL_CHOICES, RemoteLLM, TinyLLM, buildMenuText, buildStateText } from "./llm.js";
+import { SteeredLLM } from "./steered.js";
 import { CobwebChart, ConvergenceChart, DepthGauges, DuelCycle, EquilibriumStrip } from "./viz.js";
 import * as ui from "./ui.js";
 
@@ -169,7 +170,23 @@ class Session {
     // Eliminations, rule unlocks, endgame transitions.
     for (const name of record.eliminations) {
       await this.d(500);
-      if (name !== "You") ui.speak(name, personaLine(name, "eliminated"));
+      if (name !== "You") {
+        // Final output, MEGASTEERED to chaos: a real steered model gets a
+        // destructive coefficient; WebLLM gets destruction-level temperature;
+        // math bots fall back to the scripted last words.
+        let line = personaLine(name, "eliminated");
+        let steered = false;
+        if (this.brain?.dyingWords) {
+          ui.setPhase(`${name} is dissolving — final output megasteered…`);
+          const dying = await this.brain.dyingWords({ personaPrompt: PERSONAS[name].llmPrompt });
+          if (dying) {
+            line = dying;
+            steered = true;
+          }
+        }
+        if (steered) ui.speakDying(name, line);
+        else ui.speak(name, line);
+      }
       ui.eliminate(name);
       ui.setPhase(`${name} is eliminated. The acid pours.`);
       await this.d(1800);
@@ -257,6 +274,27 @@ async function prepareBrain() {
       steering: steerOn ? { vector: document.getElementById("remote-vector").value.trim() || "stress", maxCoeff: 8 } : null,
     });
   }
+  if (kind === "steered") {
+    const llm = new SteeredLLM({
+      modelUrl: document.getElementById("steered-model").value.trim(),
+      vectorUrl: document.getElementById("steered-vector").value.trim() || null,
+    });
+    const prog = document.getElementById("llm-progress");
+    const fill = document.getElementById("llm-progress-fill");
+    const text = document.getElementById("llm-progress-text");
+    prog.classList.remove("hidden");
+    try {
+      await llm.load(({ progress, text: t }) => {
+        fill.style.width = `${Math.round(progress * 100)}%`;
+        text.textContent = t;
+      });
+    } catch (err) {
+      alert(`Steered model failed to load (${err?.message ?? err}) — falling back to math bots.`);
+      return null;
+    }
+    prog.classList.add("hidden");
+    return llm;
+  }
   // Tiny LLM in-browser.
   if (!navigator.gpu) {
     alert("WebGPU is not available in this browser — falling back to math bots.");
@@ -289,6 +327,7 @@ function init() {
     const v = radioValue("brains");
     document.getElementById("model-select").classList.toggle("hidden", v !== "llm");
     document.getElementById("remote-config").classList.toggle("hidden", v !== "remote");
+    document.getElementById("steered-config").classList.toggle("hidden", v !== "steered");
   };
   brainRadios.forEach((r) => r.addEventListener("change", refreshBrainUI));
   refreshBrainUI();

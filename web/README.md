@@ -44,6 +44,32 @@ credibly: strategy is computed, psychology is generated.
 **Final Duel mode** starts you against Chishiya with all three rules live — the
 fastest road to watching 100 beat 0.
 
+## Steering IN THE BROWSER (experimental — and real)
+
+The **Steered ONNX** brain runs a surgery-patched Qwen2.5-0.5B on raw
+onnxruntime-web/WebGPU. `steering/patch_onnx.py` grafts a `steer` input
+[24 layers × 896] onto the graph — added to the residual stream at every layer —
+so each request injects `coefficient × vector` into the model's activations.
+Verified: zero-steer is bit-identical to the original model; at high coefficients
+the output visibly disintegrates. When a character is eliminated, the death line
+is generated **MEGASTEERED** (2.5× the ceiling) — the model is destroyed by the
+same mechanism that killed the character.
+
+**Naming honesty**: what's injected is a *contrast-derived perturbation
+direction* (calm-vs-panic mean difference, `steering/extract_stress_vector.py`,
+GPU box required). The game calls it "stress" for drama; whether the direction
+functions like stress rather than generic perturbation is an open empirical
+question — see `steering/SCIENCE.md` for the experiment design and the
+random-direction control that addresses it. **`lab.html`** is the in-browser
+dose–response lab: coefficient sweep, implied-depth/regret/parse-rate curves,
+JSON export.
+
+Setup: download `onnx/model_q4f16.onnx` from onnx-community/Qwen2.5-0.5B-Instruct
+into `models/`, run `python steering/patch_onnx.py --model models/model_q4f16.onnx
+--out models/model_q4f16_steer.onnx --verify` (CPU, seconds), cast the vector on
+your GPU box. Without a vector file the runtime uses a seeded random direction —
+which doubles as the experiment's control condition.
+
 ## Stress steering (remote mode)
 
 Each card shows a **stress meter** (score sliding toward the elimination threshold).

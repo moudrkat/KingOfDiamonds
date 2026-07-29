@@ -565,6 +565,36 @@ fieldset input[type="checkbox"] {
   }
 }
 
+.bubble.dying {
+  color: #ffb4b4;
+  background: #2a1212;
+  border-color: var(--diamond);
+  text-shadow: 1px 0 rgba(57, 135, 229, 0.55), -1px 0 rgba(230, 103, 103, 0.65);
+  animation: bubble-in 0.3s cubic-bezier(0.2, 1.4, 0.4, 1), glitch 0.14s steps(2) 22;
+}
+
+.bubble.dying::after {
+  border-top-color: #2a1212;
+}
+
+.megasteer-tag {
+  display: block;
+  color: var(--diamond);
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  margin-bottom: 4px;
+  animation: target-flicker 0.2s linear infinite;
+}
+
+@keyframes glitch {
+  25% {
+    transform: translateX(-50%) translateY(1px) skewX(-4deg);
+  }
+  75% {
+    transform: translateX(-50%) translateY(-1px) skewX(3deg);
+  }
+}
+
 .cards {
   padding-top: 74px; /* room for bubbles */
 }
